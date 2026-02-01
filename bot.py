@@ -1,29 +1,37 @@
-from telegram import Update, InlineKeyboardButton, InlineKeyboardMarkup
-from telegram.ext import Application, CommandHandler, ContextTypes, CallbackQueryHandler
+from telegram import Update, ReplyKeyboardMarkup
+from telegram.ext import Application, CommandHandler, ContextTypes
 
 TOKEN = "8395752191:AAEt79cTiC0O4FmzXs1_8MTNlyU_fm3oGO0"
 
-👇    await update.message.reply_text(
-        "👋 Здравствуйте! Я — логопедический помощник.\n"
-        "Готовы начать развивать речь вашего ребёнка?",
-        reply_markup=reply_markup
-    )
-
-async def button_handler(update: Update, context: ContextTypes.DEFAULT_TYPE):
-    query = update.callback_query
-    await query.answer()
-    
-    if query.data == 'about':
-        await query.edit_message_text(
-            "🤖 Бот для развития речи детей 3-9 лет.\n"
-            "Создан логопедом-дефектологом для ежедневных коротких занятий."
+async def start(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
+    """Обработка команды /start с поддержкой параметра из канала"""
+    # Если пользователь пришёл из канала (ссылка ?start=channel)
+    if context.args and context.args[0] == "channel":
+        await update.message.reply_text(
+            "🌟 Добро пожаловать из канала «Мама, я говорю»!\n\n"
+            "Начнём бесплатную неделю «5 минут в день» для развития речи?\n"
+            "Каждый день — короткое задание, которое ребёнок выполнит с удовольствием!",
+            reply_markup=ReplyKeyboardMarkup(
+                [["👉 Начать заниматься"]],
+                resize_keyboard=True,
+                one_time_keyboard=True
+            )
+        )
+    else:
+        # Обычное приветствие для других пользователей
+        await update.message.reply_text(
+            "👋 Здравствуйте! Я — логопедический помощник.\n"
+            "Готовы начать развивать речь вашего ребёнка?",
+            reply_markup=ReplyKeyboardMarkup(
+                [["О боте"], ["Задания"]],
+                resize_keyboard=True
+            )
         )
 
 def main():
     application = Application.builder().token(TOKEN).build()
     
     application.add_handler(CommandHandler("start", start))
-    application.add_handler(CallbackQueryHandler(button_handler))
     
     print("✅ Бот запущен!")
     application.run_polling()
