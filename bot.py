@@ -23,7 +23,7 @@ async def start(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
             "👋 Здравствуйте! Я — логопедический помощник.\n"
             "Готовы начать развивать речь вашего ребёнка?",
             reply_markup=ReplyKeyboardMarkup(
-                [["О боте"], ["Задания"]],
+                [["Перейти к заданиям"], ["О боте"]],
                 resize_keyboard=True
             )
         )
