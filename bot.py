@@ -3,14 +3,7 @@ from telegram.ext import Application, CommandHandler, ContextTypes, CallbackQuer
 
 TOKEN = "8395752191:AAEt79cTiC0O4FmzXs1_8MTNlyU_fm3oGO0"
 
-async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
-    keyboard = [
-        [InlineKeyboardButton("✨ Начать заниматься", callback_data='start_practice')],
-        [InlineKeyboardButton("ℹ️ О боте", callback_data='about')]
-    ]
-    reply_markup = InlineKeyboardMarkup(keyboard)
-    
-    await update.message.reply_text(
+👇    await update.message.reply_text(
         "👋 Здравствуйте! Я — логопедический помощник.\n"
         "Готовы начать развивать речь вашего ребёнка?",
         reply_markup=reply_markup
